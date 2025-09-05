@@ -1,0 +1,37 @@
+{
+  "name": "scraper_test_api",
+  "compatibility_date": "2025-01-15",
+  
+  // D1 database binding
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "scraper_test_database",
+      "database_id": "YOUR_DATABASE_ID_HERE"
+    }
+  ],
+
+  // Main entry point for API service
+  "main": "api-service/dist/api.js",
+  
+  // Environment variables
+  "vars": {
+    "CORS_ORIGIN": "*"
+  },
+
+  // Queue producers (for the API service)
+  "queues": {
+    "producers": [
+      {
+        "binding": "JOBS",
+        "queue": "scraper-test-jobs-queue"
+      }
+    ]
+  },
+
+  // Development configuration
+  "dev": {
+    "port": 8787,
+    "local_protocol": "http"
+  }
+}

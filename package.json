@@ -1,0 +1,23 @@
+{
+  "name": "cf-triggered-scraper",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p .",
+    "build:api": "tsc -p api-service/tsconfig.json",
+    "build:consumer": "tsc -p workers/tsconfig.json",
+    "build:frontend": "tsc -p frontend-service/tsconfig.json",
+    "build:all": "npm run build:api && npm run build:consumer && npm run build:frontend",
+    "deploy:api": "wrangler deploy --config wrangler.api.jsonc",
+    "deploy:consumer": "wrangler deploy --config wrangler.consumer.jsonc",
+    "deploy:frontend": "wrangler deploy --config wrangler.frontend.jsonc",
+    "deploy:all": "npm run build:all && npm run deploy:api && npm run deploy:consumer && npm run deploy:frontend",
+    "dev:api": "wrangler dev --config wrangler.api.jsonc",
+    "dev:consumer": "wrangler dev --config wrangler.consumer.jsonc",
+    "dev:frontend": "wrangler dev --config wrangler.frontend.jsonc"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250905.0",
+    "typescript": "^5.6.2",
+    "wrangler": "^4.34.0"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "scraper_test_consumer",
+  "compatibility_date": "2025-01-15",
+  
+  // D1 database binding
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "scraper_test_database",
+      "database_id": "YOUR_DATABASE_ID_HERE"
+    }
+  ],
+
+  // Main entry point for consumer service
+  "main": "workers/dist/consumer.js",
+
+  // Queue consumers (for the worker service)
+  "queues": {
+    "consumers": [
+      {
+        "queue": "scraper-test-jobs-queue",
+        "max_batch_size": 10
+      }
+    ]
+  }
+}
